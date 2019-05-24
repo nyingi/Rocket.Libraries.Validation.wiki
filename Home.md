@@ -31,6 +31,8 @@ Consider the following business logic, you wish to persist information about a s
 ///<Returns>Error message if any or string.Empty if no errors</Returns>
 private string GetValidationError(Student student)
 {
+    private string GetValidationError(Student student)
+{
     if(student == null)
     {
         return "No student record provided";
@@ -50,6 +52,10 @@ private string GetValidationError(Student student)
     else if(student.AdmissionDate < student.DateOfBirth)
     {
         return "Student cannot be admitted before they are born";
+    }
+    else
+    {
+        return string.Empty;
     }    
 }
 
@@ -66,4 +72,7 @@ private void SaveStudent(Student student)
        //Student object is valid, saving code goes here
     }
 }
-    
+```
+### Weaknesses in above code
+1. [Code Complexity](https://en.wikipedia.org/wiki/Cyclomatic_complexity) is quite high, reading this code and mentally walking through all the possible paths, is both taxing and error prone.
+1. Method _'GetValidationError'_ for the purposes of this example has been written to be ambiguous in that it doesn't feature an _else_ block
